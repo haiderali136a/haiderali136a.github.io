@@ -6,9 +6,9 @@ Personal portfolio site for Haider Ali, Senior Backend Engineer.
 
 Pure static site: HTML, CSS, and vanilla JavaScript. No build step, no dependencies.
 
-- `index.html` — single-page layout (hero, about, experience, projects, skills, education, contact)
-- `css/style.css` — dark theme, responsive, respects `prefers-reduced-motion`
-- `js/main.js` — scroll reveal, animated counters, mobile nav, active section highlighting
+- `index.html`: single-page layout (hero, about, experience, projects, skills, education, contact)
+- `css/style.css`: dark theme, responsive, respects `prefers-reduced-motion`
+- `js/main.js`: scroll reveal, animated counters, mobile nav, active section highlighting
 
 ## Run locally
 

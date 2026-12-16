@@ -219,7 +219,7 @@
                 <li>Implemented role-based access control across multiple authorization tiers, with SOC 2 aligned audit logging and centralized aggregation via the ELK stack.</li>
                 <li>Developed asynchronous workflows with Celery and Redis for delivery tracking, retries, delay alerts, and background processing.</li>
                 <li>Integrated a secure Document Management System with versioning, encryption, and governed access to structured and unstructured data.</li>
-                <li>Reduced key dashboard query latency from about 15 seconds to 2-3 seconds through database indexing, query optimisation, and caching.</li>
+                <li>Reduced key dashboard query latency from about 25 seconds to 3-4 seconds through database indexing, query optimisation, and caching.</li>
                 <li>Support production operations through on-call rotations, incident troubleshooting within SLAs, and improved observability.</li>
               </ul>
               <div class="tag-row">
@@ -330,7 +330,7 @@
               tenant-aware.
             </p>
             <ul class="project-points">
-              <li>Tool and function calling to trigger backend actions such as order lookup, shipment tracking, inventory checks, and policy validation, constrained by structured inputs, application-level authorization, and tenant permissions</li>
+              <li>Tool and function calling for order tracking, discount code generation, and product recommendations, constrained by structured inputs, application-level authorization, and tenant permissions</li>
               <li>Explicit agent state, with multi-turn context managed separately from retrieval and tool execution so failures stay attributable</li>
               <li>Flask service on AWS, with OpenRouter for inference, and every model call, tool call, and retrieval result traced in LangSmith so interactions can be audited and replayed</li>
               <li>Evaluated the answer flow across repeated runs in a separate <a href="https://github.com/haiderali136a/store-assistant-lab" target="_blank" rel="noopener">open-source experiment</a>: structured checks passed answers that still added details the source never stated, fixed by rendering replies from verified fields</li>
@@ -353,7 +353,6 @@
             </p>
             <ul class="project-points">
               <li>YOLO-based PPE and zone intrusion detection at 95%+ accuracy</li>
-              <li>Curated live camera feed data, improving model training performance by roughly 15%</li>
             </ul>
             <div class="tag-row">
               <span class="tag">YOLO</span><span class="tag">RabbitMQ</span><span class="tag">Django</span><span class="tag">Caching</span>
@@ -443,8 +442,8 @@
             <!-- backend actions -->
             <rect x="670" y="300" width="180" height="66" rx="10" fill="rgba(148,163,184,0.06)" stroke="#4a5468" stroke-width="1.4"/>
             <text x="760" y="326" fill="#e4e7ee" font-size="13" text-anchor="middle">Backend Actions</text>
-            <text x="760" y="344" fill="#9aa3b2" font-size="11" text-anchor="middle">orders · shipments</text>
-            <text x="760" y="358" fill="#9aa3b2" font-size="11" text-anchor="middle">inventory · policies</text>
+            <text x="760" y="344" fill="#9aa3b2" font-size="11" text-anchor="middle">tracking · discounts</text>
+            <text x="760" y="358" fill="#9aa3b2" font-size="11" text-anchor="middle">recommendations</text>
 
             <!-- arrows -->
             <line x1="210" y1="76" x2="210" y2="146" stroke="#4a5468" stroke-width="1.6" marker-end="url(#arrow)"/>
@@ -467,7 +466,7 @@
           </div>
           <div class="decision-card reveal delay-1">
             <h4>Why tool calling behind the API?</h4>
-            <p>The model never touches the database. It requests actions like order lookup through validated, permission-checked backend functions, so the same security rules apply to AI and humans.</p>
+            <p>The model never touches the database. It requests actions like order tracking or a discount code through validated, permission-checked backend functions, so the same security rules apply to AI and humans.</p>
           </div>
           <div class="decision-card reveal delay-2">
             <h4>Why audit every interaction?</h4>
